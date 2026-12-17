@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Server By Phant1mx — Официальный сайт Discord-сообщества</title>
+  <style>
+    :root {
+      --bg-dark: #0b0d14;
+      --bg-card: #131724;
+      --bg-card-hover: #1a2033;
+      --blurple: #5865F2;
+      --blurple-hover: #4752c4;
+      --cyan: #00e5ff;
+      --green: #23a559;
+      --red: #f23f43;
+      --text-main: #f2f3f5;
+      --text-muted: #b5bac1;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(88, 101, 242, 0.18), transparent 40%),
+                  radial-gradient(circle at 85% 30%, rgba(0, 229, 255, 0.10), transparent 40%),
+                  var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 13, 20, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--blurple), var(--cyan));
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--blurple);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(88, 101, 242, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--blurple-hover);
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 180, 216, 0.35);
+    }
+
+    .btn-download:hover {
+      box-shadow: 0 6px 22px rgba(0, 229, 255, 0.5);
+    }
+
+    .btn-recommend {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.38);
+    }
+
+    .btn-recommend:hover {
+      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.55);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 1.02rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(88, 101, 242, 0.18);
+      border: 1px solid rgba(88, 101, 242, 0.45);
+      color: #a5b4fc;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, #ffffff, #a5b4fc, #00e5ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: var(--text-muted);
+      font-size: 1.12rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .invite-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: monospace;
+      font-size: 0.98rem;
+      color: var(--cyan);
+    }
+
+    /* Grid Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: rgba(88, 101, 242, 0.45);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Socials */
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .social-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .social-card.yt:hover {
+      transform: translateY(-4px);
+      border-color: #ff0033;
+      box-shadow: 0 8px 25px rgba(255, 0, 51, 0.22);
+    }
+
+    .social-card.tw:hover {
+      transform: translateY(-4px);
+      border-color: #9146ff;
+      box-shadow: 0 8px 25px rgba(145, 70, 255, 0.25);
+    }
+
+    .social-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .badge-yt {
+      background: rgba(255, 0, 51, 0.18);
+      color: #ff4d6d;
+    }
+
+    .badge-tw {
+      background: rgba(145, 70, 255, 0.2);
+      color: #c084fc;
+    }
+
+    .social-handle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+      word-break: break-all;
+    }
+
+    /* Roles */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .role-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .role-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    /* Rules Accordion */
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.rule-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    details.rule-box summary {
+      padding: 18px 22px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    details.rule-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.rule-box summary::after {
+      content: '▼';
+      font-size: 0.8rem;
+      color: var(--cyan);
+      transition: transform 0.2s;
+    }
+
+    details.rule-box[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .rule-content {
+      padding: 18px 22px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .rule-content strong {
+      color: #fff;
+    }
+
+    .punishment {
+      color: #fca5a5;
+      font-weight: 600;
+    }
+
+    /* Anketa Form */
+    .anketa-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(88, 101, 242, 0.35);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b0d14;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .games-checkboxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0b0d14;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .preview-box {
+      background: #080a0f;
+      border: 1px dashed rgba(0, 229, 255, 0.4);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+      margin-top: 16px;
+      font-size: 0.9rem;
+    }
+
+    /* Modal: Рекомендуем установить */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.84);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-window {
+      background: #111522;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 1080px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .modal-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--red);
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+    }
+
+    .modal-hint {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .games-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 16px;
+    }
+
+    .game-card {
+      background: #171c2e;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: #f59e0b;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.24);
+    }
+
+    .game-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 460 / 215;
+      background: #0b0e17;
+      overflow: hidden;
+    }
+
+    .game-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .game-card:hover .game-thumb-wrap img {
+      transform: scale(1.05);
+    }
+
+    .fav-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(245, 158, 11, 0.92);
+      color: #0b0d14;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 13, 20, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fbbf24;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .game-card:hover .game-overlay {
+      opacity: 1;
+    }
+
+    .game-info {
+      padding: 12px 14px;
+    }
+
+    .game-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .game-tag {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+<div id="ny-intro" style="position:fixed;inset:0;z-index:20000;background:#020617;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity 3s ease-in-out;">
+  <div id="ny-intro-txt" style="font-size:64px;font-weight:900;letter-spacing:6px;color:#38bdf8;text-shadow:0 0 28px rgba(56,189,248,0.85);opacity:0;transform:scale(0.92);transition:opacity 0.6s ease-out, transform 0.6s ease-out;font-family:inherit;">HEY?</div>
+</div>
+<script>
+(function(){
+  const ov = document.getElementById('ny-intro'), tx = document.getElementById('ny-intro-txt');
+  setTimeout(() => { tx.style.opacity = '1'; tx.style.transform = 'scale(1)'; }, 1000);
+  setTimeout(() => { ov.style.opacity = '0'; ov.style.pointerEvents = 'none'; }, 3000);
+  setTimeout(() => { ov.remove(); }, 6100);
+})();
+</script>
+
+
+  <!-- Навигация -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-badge">PHANT1MX</span>
+        <span>Server By Phant1mx</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about">О сервере</a>
+        <a href="#socials">Соцсети</a>
+        <a href="#roles">12 Ролей</a>
+        <a href="#rules">Кодекс N1–N12</a>
+        <a href="#anketa">Анкета</a> <button id="open-donates-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;font-size:13px;margin-left:8px;">💎 Донаты</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-recommend" onclick="openGamesModal()">🎮 Рекомендуем установить</button>
+        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="btn btn-download">⬇️ Нету Discord? Скачай!</a>
+        <a href="https://discord.gg/vYhbw3hPed" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🚀 Вступить в Discord</a>
+      </div>
+    </div>
+  </header>
+<section id="ny-roles-promo" style="max-width:1100px;margin:24px auto;padding:24px 28px;border-radius:18px;background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(30,41,59,0.92));border:2px solid rgba(56,189,248,0.55);box-shadow:0 12px 32px rgba(0,0,0,0.45);color:#f8fafc;position:relative;z-index:10;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+    <h2 style="margin:0;font-size:21px;color:#38bdf8;">🎄 ЭКСКЛЮЗИВНЫЕ ЗИМНИЕ РОЛИ • РОЗЫГРЫШ 1 ЯНВАРЯ В 00:00 МСК</h2>
+    <span style="background:rgba(250,204,21,0.16);border:1px solid #facc15;color:#fde047;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;">⏳ Временные роли среди активных</span>
+  </div>
+  <p style="margin:0 0 18px;color:#cbd5e1;font-size:14px;">В новогоднюю ночь ровно <b>1 января в 00:00 по МСК</b> среди самых активных участников <b>Server By Phant1mx</b> будут разыграны 3 лимитированные праздничные привилегии:</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+    <div style="padding:16px;border-radius:14px;background:rgba(2,6,23,0.7);border:1px solid #f43f5e;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="width:16px;height:16px;border-radius:50%;background:#f43f5e;box-shadow:0 0 12px #f43f5e;flex-shrink:0;"></span>
+        <div><div style="font-weight:800;font-size:16px;color:#fb7185;">❄️ Дед Мороз</div><div style="font-size:12px;color:#94a3b8;">1 уровень • Базовая зимняя роль</div></div>
+      </div>
+      <div id="rt-ded" style="font-size:12px;font-weight:700;color:#fda4af;background:rgba(244,63,94,0.12);padding:6px 10px;border-radius:8px;">⏳ До 1 февраля: ...</div>
+    </div>
+    <div style="padding:16px;border-radius:14px;background:rgba(2,6,23,0.7);border:1px solid #be185d;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="width:16px;height:16px;border-radius:50%;background:#be185d;box-shadow:0 0 12px #be185d;flex-shrink:0;"></span>
+        <div><div style="font-weight:800;font-size:16px;color:#f472b6;">🎅 Санта-Клаус</div><div style="font-size:12px;color:#94a3b8;">2 уровень • Праздничная эксклюзивная роль</div></div>
+      </div>
+      <div id="rt-santa" style="font-size:12px;font-weight:700;color:#f9a8d4;background:rgba(190,24,93,0.16);padding:6px 10px;border-radius:8px;">⏳ До 27 января: ...</div>
+    </div>
+    <div style="padding:16px;border-radius:14px;background:rgba(2,6,23,0.7);border:1px solid #facc15;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="width:16px;height:16px;border-radius:50%;background:#facc15;box-shadow:0 0 12px #facc15;flex-shrink:0;"></span>
+        <div><div style="font-weight:800;font-size:16px;color:#facc15;">⛄ Снеговик VIP</div><div style="font-size:12px;color:#94a3b8;">3 уровень • Главный золотой VIP-статус</div></div>
+      </div>
+      <div id="rt-snow" style="font-size:12px;font-weight:700;color:#fde047;background:rgba(250,204,21,0.14);padding:6px 10px;border-radius:8px;">⏳ До 20 января: ...</div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function fmt(target, el, label) {
+      const diff = Math.max(0, target - new Date());
+      const d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24, m = Math.floor(diff / 60000) % 60, s = Math.floor(diff / 1000) % 60;
+      el.textContent = `⏳ ${label}: ${d}д ${h}ч ${m}м ${s}с`;
+    }
+    const y = new Date().getFullYear() + 1;
+    const dDed = new Date(y, 1, 1, 0, 0, 0), dSanta = new Date(y, 0, 27, 0, 0, 0), dSnow = new Date(y, 0, 20, 0, 0, 0);
+    function tick() {
+      fmt(dDed, document.getElementById('rt-ded'), 'До 1 февраля');
+      fmt(dSanta, document.getElementById('rt-santa'), 'До 27 января');
+      fmt(dSnow, document.getElementById('rt-snow'), 'До 20 января');
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+  </script>
+</section>
+
+  <!-- Главный экран -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-pill">🛡️ Официальный портал сообщества Phant1mx</div>
+      <h1>Server By Phant1mx —<br>Общение, Обсуждения и Игры</h1>
+      <p>
+        Уютное игровое комьюнити для совместных каток, общения в войсе, обсуждений,
+        строительства уровней в Geometry Dash, клановых баталий в Minecraft и честной игры без читеров.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="https://discord.gg/vYhbw3hPed" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🚀 Вступить на сервер Discord</a>
+        <button type="button" class="btn btn-recommend" onclick="openGamesModal()">🎮 Рекомендуем установить (17 игр)</button>
+        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="btn btn-download">⬇️ Нету Discord? Скачай!</a>
+        <a href="#anketa" class="btn btn-outline">📋 Заполнить анкету</a>
+      </div>
+
+      <div class="invite-box">
+        <span id="inviteText">https://discord.gg/vYhbw3hPed</span>
+        <button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.82rem;" onclick="copyInvite()">📋 Копировать</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- О сервере -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">🔥 Чем мы занимаемся на сервере</h2>
+      <p class="section-subtitle">Главные направления нашего сообщества под руководством Владельца Phant1mx</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>🟦 Geometry Dash & #посты-gd</h3>
+          <p>Делимся прогрессом, тестами уровней, декором и прохождениями, включая авторский мега-проект <strong>Congregation Z</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>⛏️ Minecraft, Roblox & VRChat</h3>
+          <p>Совместные выживания, постройка клановых баз, поиск крутых плейсов в Roblox, вечера в VRChat и катки в Counter-Strike 2.</p>
+        </div>
+        <div class="card">
+          <h3>🛡️ Честная игра и порядок</h3>
+          <p>Прозрачный Кодекс правил N1–N12, строгая античит-проверка (Проверка 1–5) и отзывчивая команда модерации.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Официальные соцсети -->
+  <section id="socials">
+    <div class="container">
+      <h2 class="section-title">📺 Официальные соцсети Phant1mx</h2>
+      <p class="section-subtitle">Подписывайся на каналы владельца сервера, чтобы не пропустить новые видео и прямые эфиры</p>
+
+      <div class="socials-grid">
+        <a href="https://www.youtube.com/@phant1mx_original_2" target="_blank" rel="noopener noreferrer" class="social-card yt">
+          <div>
+            <span class="social-badge badge-yt">YOUTUBE • ОСНОВНОЙ</span>
+            <h3>Главный канал Phant1mx</h3>
+            <div class="social-handle">@phant1mx_original_2</div>
+          </div>
+          <div style="margin-top: 16px; font-weight: 700; color: #ff4d6d;">Перейти на канал ↗</div>
+        </a>
+
+        <a href="https://www.youtube.com/@Phant1mx_original" target="_blank" rel="noopener noreferrer" class="social-card yt">
+          <div>
+            <span class="social-badge badge-yt">YOUTUBE • ВТОРОЙ КАНАЛ</span>
+            <h3>Второй канал Phant1mx</h3>
+            <div class="social-handle">@Phant1mx_original</div>
+          </div>
+          <div style="margin-top: 16px; font-weight: 700; color: #ff4d6d;">Перейти на канал ↗</div>
+        </a>
+
+        <a href="https://www.youtube.com/@Phant1mx_original_stream" target="_blank" rel="noopener noreferrer" class="social-card yt">
+          <div>
+            <span class="social-badge badge-yt">YOUTUBE • СТРИМЫ</span>
+            <h3>Стрим-канал YouTube</h3>
+            <div class="social-handle">@Phant1mx_original_stream</div>
+          </div>
+          <div style="margin-top: 16px; font-weight: 700; color: #ff4d6d;">Смотреть стримы ↗</div>
+        </a>
+
+        <a href="https://www.twitch.tv/phant1mx_original" target="_blank" rel="noopener noreferrer" class="social-card tw">
+          <div>
+            <span class="social-badge badge-tw">TWITCH • ПРЯМЫЕ ЭФИРЫ</span>
+            <h3>Официальный Twitch</h3>
+            <div class="social-handle">twitch.tv/phant1mx_original</div>
+          </div>
+          <div style="margin-top: 16px; font-weight: 700; color: #c084fc;">Открыть Twitch ↗</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 Ролей -->
+  <section id="roles">
+    <div class="container">
+      <h2 class="section-title">👑 Иерархия 12 ролей сервера</h2>
+      <p class="section-subtitle">Точная структура ролей от Владельца до Игрока в соответствии с правами Discord</p>
+
+      <div class="roles-grid">
+        <div class="role-item" style="color: #ed4245;"><span class="role-dot" style="background: #ed4245;"></span> 1. Владелец</div>
+        <div class="role-item" style="color: #11806a;"><span class="role-dot" style="background: #11806a;"></span> 2. Помощник</div>
+        <div class="role-item" style="color: #1abc9c;"><span class="role-dot" style="background: #1abc9c;"></span> 3. Гл. Админ</div>
+        <div class="role-item" style="color: #1f8b4c;"><span class="role-dot" style="background: #1f8b4c;"></span> 4. Ст. Админ</div>
+        <div class="role-item" style="color: #2ecc71;"><span class="role-dot" style="background: #2ecc71;"></span> 5. Админ</div>
+        <div class="role-item" style="color: #71368a;"><span class="role-dot" style="background: #71368a;"></span> 6. Мл. Админ</div>
+        <div class="role-item" style="color: #9b59b6;"><span class="role-dot" style="background: #9b59b6;"></span> 7. Гл. Модер</div>
+        <div class="role-item" style="color: #a855f7;"><span class="role-dot" style="background: #a855f7;"></span> 8. Ст. Модер</div>
+        <div class="role-item" style="color: #206694;"><span class="role-dot" style="background: #206694;"></span> 9. Модер</div>
+        <div class="role-item" style="color: #3498db;"><span class="role-dot" style="background: #3498db;"></span> 10. Мл. Модер</div>
+        <div class="role-item" style="color: #bcc0c0;"><span class="role-dot" style="background: #bcc0c0;"></span> 11. Любимчик</div>
+        <div class="role-item" style="color: #607d8b;"><span class="role-dot" style="background: #607d8b;"></span> 12. Игрок</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Кодекс правил N1-N12 -->
+  <section id="rules">
+    <div class="container">
+      <h2 class="section-title">⚖️ Кодекс правил сервера (Подкатегории N1 — N12)</h2>
+      <p class="section-subtitle">Нажми на любую подкатегорию, чтобы раскрыть полный список правил и наказаний</p>
+
+      <div class="rules-list">
+        <details class="rule-box" open>
+          <summary>Подкатегория N1: Общие правила</summary>
+          <div class="rule-content">
+            <p><strong>1.1. Спам:</strong> не спамить в текстовых каналах (от 5 сообщений подряд). <span class="punishment">Наказание: Мут (текст) на 1 час.</span></p>
+            <p><strong>1.2. Оскорбления:</strong> не оскорблять участников ни в чатах, ни в голосовых каналах. <span class="punishment">Наказание: Мут (текст) на 1 час 30 мин / (войс) на 2 часа 15 мин.</span></p>
+            <p><strong>1.3. Изображения 18+:</strong> не отправлять NSFW / 18+ картинки. <span class="punishment">Наказание: Бан на сервере на 1 месяц.</span></p>
+            <p><strong>1.4. Проверка новичков по понедельникам:</strong> каждый понедельник проверяются анкеты. Если за неделю участник не заполнил анкету на роль «Игрок» и у него не было веской причины — <span class="punishment">Кик с сервера.</span></p>
+            <p><strong>1.5. Попрошайничество ролей:</strong> не выпрашивать роли, если вы не прошли обзвон или не входили в доверие более 4 месяцев. <span class="punishment">Наказание: Мут на 30 минут.</span></p>
+            <p><strong>1.6. Доверие к Помощнику:</strong> роль «Помощник» выдаётся только после прохождения проверки на доверие от Владельца.</p>
+            <p><strong>1.7. Чёрный список:</strong> запрещено приглашать людей, находящихся в ЧС сервера, даже с твинков (участников в ЧС можно узнать у Администраторов+ и Владельца).</p>
+            <p><strong>1.8. Реклама:</strong> не рекламировать другие Discord-серверы и посторонние ресурсы. <span class="punishment">Наказание: Мут (текст) на 6 часов.</span></p>
+            <p><strong>1.9. Запрещённый сленг:</strong> нельзя использовать слова: «Поц», «Мамин симпатяга», «Ебать» и похожие. <span class="punishment">Наказание: Мут (текст и войс) на 1 час.</span></p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Подкатегория N2: Правила Администраторов и Модераторов</summary>
+          <div class="rule-content">
+            <p><strong>2.1. Злоупотребление правами:</strong> запрещено выдавать муты, кики или баны без причины и доказательств. <span class="punishment">Наказание: Понижение или снятие роли стаффа.</span></p>
+            <p><strong>2.2. Справедливость и вежливость:</strong> стафф обязан общаться уважительно и судить строго по правилам N1–N12.</p>
+            <p><strong>2.3. Проверка на читы:</strong> проверки проводятся строго в войс-каналах «Проверка 1–5». Если все 5 заняты — перед проверкой в ЛС необходимо предупредить Владельца (Phant1mx).</p>
+            <p><strong>2.4. Конфиденциальность:</strong> запрещено сливать переписки из стафф-каналов обычным игрокам.</p>
+            <p><strong>2.5. Отчётность:</strong> крупные баны и спорные ситуации фиксируются в логах модерации.</p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Подкатегория N3: Тяжкие нарушения и читы</summary>
+          <div class="rule-content">
+            <p><strong>3.1. Использование читов и стороннего ПО:</strong> мы против читов! Отказ от проверки или нахождение читов на демонстрации экрана — <span class="punishment">Бан и занесение в ЧС.</span></p>
+            <p><strong>3.2. Попытка взлома, рейда или обмана:</strong> рейды сервера, вредоносные ссылки и обман администрации — <span class="punishment">Перманентный бан без права амнистии.</span></p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Подкатегория N4: Правила текстовых каналов</summary>
+          <div class="rule-content">
+            <p><strong>4.1. Тематика каналов:</strong> пишите по теме каждого раздела (анкеты — в #анкета, посты по Geometry Dash — в #посты-gd).</p>
+            <p><strong>4.2. Капс и флуд символами:</strong> не злоупотребляйте КАПСОМ и бессмысленным набором букв.</p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Подкатегория N5: Правила голосовых каналов (Войс)</summary>
+          <div class="rule-content">
+            <p><strong>5.1. Адекватный звук:</strong> запрещены громкие крики в микрофон, саундпад-спам и помехи, мешающие остальным.</p>
+            <p><strong>5.2. Вход в закрытые комнаты:</strong> не заходить в комнаты проверки без вызова модератора.</p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Подкатегория N6: Медиа, ссылки и файлы</summary>
+          <div class="rule-content">
+            <p><strong>6.1. Безопасные файлы:</strong> запрещено кидать подозрительные .exe, архивы с паролями и фишинговые ссылки.</p>
+            <p><strong>6.2. Шокирующий контент:</strong> запрещены скримеры, расчленёнка и любой шок-контент.</p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Подкатегория N7: Никнеймы и аватарки</summary>
+          <div class="rule-content">
+            <p><strong>7.1. Читаемый ник:</strong> никнейм не должен содержать оскорблений, мата или копировать ники Владельца и Администрации.</p>
+            <p><strong>7.2. Аватарки:</strong> аватарка должна соответствовать правилам Discord и пункту 1.3.</p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Подкатегория N8: Правила совместных игр (Minecraft, GD, Roblox, VRChat)</summary>
+          <div class="rule-content">
+            <p><strong>8.1. Честное выживание и PvP:</strong> запрещено обманывать союзников при дуэлях и обмене вещами.</p>
+            <p><strong>8.2. Система 3 предупреждений:</strong> 1-е нарушение — официальное предупреждение от руководства; 2-е нарушение — полный снос вещей; 3-е нарушение — бан.</p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Подкатегория N9: Ивенты, конкурсы и розыгрыши</summary>
+          <div class="rule-content">
+            <p><strong>9.1. Честное участие:</strong> запрещено участвовать в конкурсах с нескольких твинк-аккаунтов.</p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Подкатегория N10: Использование ботов</summary>
+          <div class="rule-content">
+            <p><strong>10.1. Команды ботов:</strong> использовать команды музыкальных и игровых ботов строго в отведённом для этого канале.</p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Подкатегория N11: Получение ролей «Игрок» и «Любимчик»</summary>
+          <div class="rule-content">
+            <p><strong>11.1. Роль «Игрок»:</strong> выдаётся после заполнения анкеты в специальном канале Discord.</p>
+            <p><strong>11.2. Роль «Любимчик»:</strong> выдаётся лично Владельцем за активность, дружбу и вклад в развитие сообщества.</p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Подкатегория N12: Жалобы, апелляции и безопасность</summary>
+          <div class="rule-content">
+            <p><strong>12.1. Подача жалобы:</strong> если вы заметили нарушителя или читера — сообщите модератору или в канал жалоб с прикреплением скриншотов/видео.</p>
+            <p><strong>12.2. Незнание правил:</strong> незнание Кодекса N1–N12 не освобождает от ответственности.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Генератор анкеты -->
+  <section id="anketa">
+    <div class="container">
+      <h2 class="section-title" style="justify-content: center;">📋 Генератор анкеты на роль «Игрок»</h2>
+      <p class="section-subtitle" style="text-align: center;">Заполни поля ниже, нажми «Скопировать анкету» и вставь готовый текст в канал анкет в Discord</p>
+
+      <div class="anketa-card">
+        <div class="form-group">
+          <label for="nickInput">1. Твой ник в Discord и играх:</label>
+          <input type="text" id="nickInput" class="form-control" placeholder="Например: Phant1mx" oninput="updateAnketa()" />
+        </div>
+
+        <div class="form-group">
+          <label for="ageInput">2. Сколько тебе лет (или как к тебе обращаться):</label>
+          <input type="text" id="ageInput" class="form-control" placeholder="Например: Иван, 14 лет" oninput="updateAnketa()" />
+        </div>
+
+        <div class="form-group">
+          <label>3. В какие игры играешь:</label>
+          <div class="games-checkboxes">
+            <label class="chip-check"><input type="checkbox" value="Geometry Dash" onchange="updateAnketa()" checked /> Geometry Dash</label>
+            <label class="chip-check"><input type="checkbox" value="Minecraft" onchange="updateAnketa()" checked /> Minecraft</label>
+            <label class="chip-check"><input type="checkbox" value="Roblox" onchange="updateAnketa()" /> Roblox</label>
+            <label class="chip-check"><input type="checkbox" value="VRChat" onchange="updateAnketa()" /> VRChat</label>
+            <label class="chip-check"><input type="checkbox" value="Counter-Strike 2" onchange="updateAnketa()" /> Counter-Strike 2</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="chip-check" style="border-color: rgba(35, 165, 89, 0.5);">
+            <input type="checkbox" id="rulesConfirm" onchange="updateAnketa()" checked /> Я прочитал(а) Кодекс правил N1–N12 и обязуюсь играть без читов
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width: 100%;" onclick="copyAnketa()">📋 Скопировать готовую анкету для Discord</button>
+
+        <div class="preview-box" id="anketaPreview"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Модальное окно: Рекомендуем установить -->
+  <div class="modal-backdrop" id="gamesModal" onclick="closeGamesModalOnBackdrop(event)">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>🎮 Рекомендуем установить — Библиотека Phant1mx (17 игр)</h2>
+        <button type="button" class="modal-close" onclick="closeGamesModal()" title="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-hint">Нажми на обложку (аватарку) любой игры из списка, чтобы сразу открыть её официальную страницу в Steam:</p>
+        <div class="games-modal-grid">
+          
+        <a href="https://store.steampowered.com/app/730/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Counter-Strike 2 в Steam">
+          <div class="game-thumb-wrap">
+            <span class="fav-badge">★ ИЗБРАННОЕ</span>
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_231x87.jpg';" alt="Counter-Strike 2" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Counter-Strike 2</div>
+            <div class="game-tag">Избранное • Шутер</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/322170/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Geometry Dash в Steam">
+          <div class="game-thumb-wrap">
+            <span class="fav-badge">★ ИЗБРАННОЕ</span>
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/322170/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/322170/capsule_231x87.jpg';" alt="Geometry Dash" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Geometry Dash</div>
+            <div class="game-tag">Избранное • Ритм-платформер</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/3244220/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть A Game About Digging A Hole™ в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3244220/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/3244220/capsule_231x87.jpg';" alt="A Game About Digging A Hole™" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">A Game About Digging A Hole™</div>
+            <div class="game-tag">Приключение • Инди</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/1712830/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Baldi's Basics Classic Remastered в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1712830/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/1712830/capsule_231x87.jpg';" alt="Baldi's Basics Classic Remastered" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Baldi's Basics Classic Remastered</div>
+            <div class="game-tag">Хоррор • Стелс</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/1275890/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Baldi's Basics Plus в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1275890/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/1275890/capsule_231x87.jpg';" alt="Baldi's Basics Plus" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Baldi's Basics Plus</div>
+            <div class="game-tag">Рогалик • Хоррор</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/2923300/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Banana в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2923300/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/2923300/capsule_231x87.jpg';" alt="Banana" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Banana</div>
+            <div class="game-tag">Кликер • Бесплатно</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/291550/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Brawlhalla в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/291550/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/291550/capsule_231x87.jpg';" alt="Brawlhalla" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Brawlhalla</div>
+            <div class="game-tag">Файтинг • Бесплатно</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/2977660/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Cats в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2977660/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/2977660/capsule_231x87.jpg';" alt="Cats" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Cats</div>
+            <div class="game-tag">Кликер • Бесплатно</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/1782210/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Crab Game в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1782210/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/1782210/capsule_231x87.jpg';" alt="Crab Game" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Crab Game</div>
+            <div class="game-tag">Мультиплеер • Бесплатно</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/2990600/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Fireside Feelings в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2990600/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/2990600/capsule_231x87.jpg';" alt="Fireside Feelings" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Fireside Feelings</div>
+            <div class="game-tag">Уютная • Инди</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/4704690/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть MECCHA CHAMELEON в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4704690/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/4704690/capsule_231x87.jpg';" alt="MECCHA CHAMELEON" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">MECCHA CHAMELEON</div>
+            <div class="game-tag">Прятки • Экшен</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/2524890/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Pixel Gun 3D: PC Edition в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2524890/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/2524890/capsule_231x87.jpg';" alt="Pixel Gun 3D: PC Edition" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Pixel Gun 3D: PC Edition</div>
+            <div class="game-tag">Шутер • Бесплатно</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/405640/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Pony Island в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/405640/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/405640/capsule_231x87.jpg';" alt="Pony Island" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Pony Island</div>
+            <div class="game-tag">Головоломка • Инди</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/1721470/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Poppy Playtime в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1721470/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/1721470/capsule_231x87.jpg';" alt="Poppy Playtime" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Poppy Playtime</div>
+            <div class="game-tag">Хоррор • Головоломка</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/1961460/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть PROJECT: PLAYTIME в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1961460/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/1961460/capsule_231x87.jpg';" alt="PROJECT: PLAYTIME" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">PROJECT: PLAYTIME</div>
+            <div class="game-tag">Кооп-хоррор • Мультиплеер</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/438100/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть VRChat в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/438100/capsule_231x87.jpg';" alt="VRChat" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">VRChat</div>
+            <div class="game-tag">Социальная • VR / ПК</div>
+          </div>
+        </a>
+    
+
+        <a href="https://store.steampowered.com/app/1941780/" target="_blank" rel="noopener noreferrer" class="game-card" title="Открыть Zumbi Blocks 2 Open Alpha в Steam">
+          <div class="game-thumb-wrap">
+            
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1941780/header.jpg" onerror="this.onerror=null;this.src='https://cdn.cloudflare.steamstatic.com/steam/apps/1941780/capsule_231x87.jpg';" alt="Zumbi Blocks 2 Open Alpha" loading="lazy" />
+            <div class="game-overlay">Открыть в Steam ↗</div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">Zumbi Blocks 2 Open Alpha</div>
+            <div class="game-tag">Зомби-выживание • Бесплатно</div>
+          </div>
+        </a>
+    
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://discord.gg/vYhbw3hPed" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🚀 Вступить в Discord</a>
+        <button type="button" class="btn btn-recommend" onclick="openGamesModal()">🎮 Рекомендуем установить</button>
+        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="btn btn-download">⬇️ Нету Discord? Скачай!</a>
+        <a href="https://www.youtube.com/@phant1mx_original_2" target="_blank" rel="noopener noreferrer" class="btn btn-outline">📺 YouTube Основной</a>
+        <a href="https://www.twitch.tv/phant1mx_original" target="_blank" rel="noopener noreferrer" class="btn btn-outline">🟣 Twitch</a>
+      </div>
+      <p>© 2026 Server By Phant1mx — Официальный сайт сообщества. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    function copyInvite() {
+      const link = "https://discord.gg/vYhbw3hPed";
+      navigator.clipboard.writeText(link).then(() => {
+        alert("✅ Вечная ссылка скопирована: " + link);
+      });
+    }
+
+    function updateAnketa() {
+      const nick = document.getElementById('nickInput').value.trim() || 'Не указан';
+      const age = document.getElementById('ageInput').value.trim() || 'Не указано';
+      const checkedGames = Array.from(document.querySelectorAll('.games-checkboxes input:checked')).map(el => el.value);
+      const gamesStr = checkedGames.length > 0 ? checkedGames.join(', ') : 'Разные игры';
+      const rulesOk = document.getElementById('rulesConfirm').checked ? 'Да, прочитал(а) и согласен(на) (N1–N12)' : 'Ещё читаю правила';
+
+      const text = `📋 АНКЕТА НА РОЛЬ «ИГРОК» (Server By Phant1mx)
+• Никнейм: ${nick}
+• Имя / Возраст: ${age}
+• Любимые игры: ${gamesStr}
+• Знакомство с правилами: ${rulesOk}`;
+
+      document.getElementById('anketaPreview').textContent = text;
+    }
+
+    function copyAnketa() {
+      updateAnketa();
+      const text = document.getElementById('anketaPreview').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("✅ Анкета скопирована! Теперь открой канал #анкета в Discord и нажми Ctrl+V.");
+      });
+    }
+
+    function openGamesModal() {
+      document.getElementById('gamesModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGamesModal() {
+      document.getElementById('gamesModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function closeGamesModalOnBackdrop(e) {
+      if (e.target.id === 'gamesModal') {
+        closeGamesModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeGamesModal();
+    });
+
+    updateAnketa();
+  </script>
+
+<style id="ny-style">
+#ny-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; }
+#ny-garland { position: fixed; top: 0; left: 0; right: 0; height: 14px; display: flex; justify-content: space-around; pointer-events: none; z-index: 9999; }
+.ny-bulb { width: 10px; height: 10px; border-radius: 50%; margin-top: 2px; animation: nyGlow 1.6s infinite alternate; }
+.ny-bulb:nth-child(4n+1) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 0s; }
+.ny-bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: 0.4s; }
+.ny-bulb:nth-child(4n+3) { background: #fb7185; box-shadow: 0 0 10px #fb7185; animation-delay: 0.8s; }
+.ny-bulb:nth-child(4n+4) { background: #4ade80; box-shadow: 0 0 10px #4ade80; animation-delay: 1.2s; }
+@keyframes nyGlow { from { opacity: 0.45; transform: scale(0.9); } to { opacity: 1; transform: scale(1.15); } }
+#ny-bar { position: fixed; bottom: 16px; right: 16px; z-index: 10000; background: rgba(11, 18, 32, 0.92); border: 1px solid rgba(56, 189, 248, 0.55); border-radius: 12px; padding: 10px 14px; color: #e2e8f0; font-family: inherit; font-size: 13px; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); backdrop-filter: blur(8px); }
+#ny-toggle { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-weight: 600; font-size: 12px; }
+#ny-snow, #ny-garland, #ny-timer, #ny-roles-promo { transition: opacity 2s ease-in-out, max-height 2s ease-in-out, margin 2s ease-in-out, padding 2s ease-in-out; } body.ny-off #ny-snow, body.ny-off #ny-garland, body.ny-off #ny-timer, body.ny-off #ny-roles-promo { opacity: 0; pointer-events: none; } body.ny-off #ny-roles-promo { max-height: 0; margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; border-width: 0; } #ny-roles-promo { max-height: 600px; }
+</style>
+<canvas id="ny-snow"></canvas>
+<div id="ny-garland"></div>
+<div id="ny-bar"><span id="ny-timer">🎄 До Нового года: ...</span><button id="ny-toggle">❄️ Тема: ВКЛ</button></div>
+<script>
+(function(){
+  const g = document.getElementById('ny-garland');
+  for (let i = 0; i < 36; i++) { const b = document.createElement('span'); b.className = 'ny-bulb'; g.appendChild(b); }
+  const c = document.getElementById('ny-snow'), ctx = c.getContext('2d');
+  let w = c.width = innerWidth, h = c.height = innerHeight;
+  addEventListener('resize', () => { w = c.width = innerWidth; h = c.height = innerHeight; });
+  const flakes = Array.from({length: 75}, () => ({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2.6+1.2, s: Math.random()*0.9+0.4, d: Math.random()*1.5 }));
+  let ang = 0;
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    if (true) {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+      ctx.beginPath();
+      ang += 0.01;
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.s; f.x += Math.sin(ang + f.d) * 0.6;
+        if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+      }
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+  const tEl = document.getElementById('ny-timer');
+  function updTimer() {
+    const now = new Date(), ny = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+    const diff = Math.max(0, ny - now);
+    const d = Math.floor(diff / 86400000), hr = Math.floor(diff / 3600000) % 24, m = Math.floor(diff / 60000) % 60, s = Math.floor(diff / 1000) % 60;
+    tEl.textContent = `🎄 До ${now.getFullYear()+1} года: ${d}д ${hr}ч ${m}м ${s}с`;
+  }
+  updTimer(); setInterval(updTimer, 1000);
+  const btn = document.getElementById('ny-toggle');
+  btn.onclick = () => {
+    const off = document.body.classList.toggle('ny-off');
+    btn.textContent = off ? '🎄 Тема: ВЫКЛ' : '❄️ Тема: ВКЛ';
+  };
+})();
+</script>
+<style id="prank-style">
+#ny-prank { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; border: none; border-radius: 8px; padding: 5px 11px; cursor: pointer; font-weight: 700; font-size: 12px; transition: transform .15s; }
+#ny-prank:hover { transform: scale(1.06); }
+#prank-layer { position: fixed; inset: 0; pointer-events: none; z-index: 10001; overflow: hidden; }
+.prank-scare { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.65); animation: pPop .35s cubic-bezier(.2,1.6,.4,1); }
+.prank-scare .emo { font-size: 170px; filter: drop-shadow(0 0 35px #38bdf8); }
+.prank-scare .txt { font-size: 46px; font-weight: 900; color: #fff; text-shadow: 0 0 20px #ef4444; letter-spacing: 2px; }
+.snow-splat { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.98) 45%, rgba(224,242,254,0.85) 70%, transparent 75%); transform: scale(0); animation: pSplat .22s forwards, pMelt 2.2s .4s forwards; }
+.shovel-icon { position: absolute; bottom: -140px; left: 50%; transform: translateX(-50%); font-size: 130px; animation: pShovel 1.1s ease-out forwards; }
+.ny-2027 { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 22px; background: rgba(5,10,22,0.58); animation: pPop .45s ease-out; }
+.ny-2027 .y-txt { font-size: 68px; font-weight: 900; background: linear-gradient(90deg, #38bdf8, #facc15, #4ade80); -webkit-background-clip: text; color: transparent; filter: drop-shadow(0 0 24px rgba(56,189,248,0.8)); }
+.ny-2027 .tree { font-size: 110px; animation: nyGlow .6s infinite alternate; }
+@keyframes pPop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes pSplat { to { transform: scale(1); } }
+@keyframes pMelt { to { transform: translateY(60px) scale(0.85); opacity: 0; } }
+@keyframes pShovel { 0% { bottom: -140px; transform: translateX(-50%) rotate(25deg); } 45% { bottom: 60px; transform: translateX(-50%) rotate(-35deg); } 100% { bottom: -160px; opacity: 0; } }
+@keyframes pShake { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-10px, 6px); } 40% { transform: translate(10px, -6px); } 60% { transform: translate(-8px, -4px); } 80% { transform: translate(8px, 5px); } }
+.shake-now { animation: pShake .4s; }
+</style>
+<div id="prank-layer"></div>
+<script>
+(function(){
+  const bar = document.getElementById('ny-bar');
+  const pBtn = document.createElement('button');
+  pBtn.id = 'ny-prank';
+  pBtn.textContent = '🎁 Приколы';
+  bar.insertBefore(pBtn, document.getElementById('ny-toggle'));
+  const layer = document.getElementById('prank-layer');
+  let last = -1;
+  function shake() { document.body.classList.remove('shake-now'); void document.body.offsetWidth; document.body.classList.add('shake-now'); }
+  function clearAfter(ms) { setTimeout(() => { layer.innerHTML = ''; }, ms); }
+  function prankSnowman() {
+    layer.innerHTML = '<div class="prank-scare"><div class="emo">⛄</div><div class="txt">БУУУ! С НОВЫМ ГОДОМ!</div></div>';
+    shake(); clearAfter(1800);
+  }
+  function prankShovel() {
+    layer.innerHTML = '<div class="shovel-icon">🧹💨</div>';
+    setTimeout(() => {
+      shake();
+      for (let i = 0; i < 16; i++) {
+        const s = document.createElement('div'); s.className = 'snow-splat';
+        const sz = 90 + Math.random() * 110;
+        s.style.width = sz + 'px'; s.style.height = sz + 'px';
+        s.style.left = (Math.random() * 90) + '%'; s.style.top = (Math.random() * 85) + '%';
+        layer.appendChild(s);
+      }
+    }, 320);
+    clearAfter(2800);
+  }
+  function prankSnowballs() {
+    layer.innerHTML = '';
+    for (let i = 0; i < 5; i++) {
+      setTimeout(() => {
+        shake();
+        const s = document.createElement('div'); s.className = 'snow-splat';
+        s.style.left = (15 + Math.random() * 65) + '%'; s.style.top = (15 + Math.random() * 60) + '%';
+        layer.appendChild(s);
+      }, i * 340);
+    }
+    clearAfter(3400);
+  }
+  function prankFireworks() {
+    layer.innerHTML = '<canvas id="fw-c" style="width:100%;height:100%"></canvas>';
+    const c = document.getElementById('fw-c'), ctx = c.getContext('2d');
+    c.width = innerWidth; c.height = innerHeight;
+    const cols = ['#38bdf8','#facc15','#fb7185','#4ade80','#c084fc','#fb923c'];
+    let pts = [];
+    for (let b = 0; b < 6; b++) {
+      setTimeout(() => {
+        const cx = innerWidth * (0.18 + Math.random() * 0.64), cy = innerHeight * (0.18 + Math.random() * 0.45);
+        const col = cols[b % cols.length];
+        for (let i = 0; i < 42; i++) {
+          const a = (Math.PI * 2 * i) / 42, sp = 2 + Math.random() * 5;
+          pts.push({ x: cx, y: cy, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, a: 1, col });
+        }
+      }, b * 320);
+    }
+    let run = true;
+    function loop() {
+      if (!run) return;
+      ctx.clearRect(0, 0, c.width, c.height);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.a -= 0.016;
+        if (p.a > 0) { ctx.globalAlpha = p.a; ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI*2); ctx.fill(); }
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+    setTimeout(() => { run = false; layer.innerHTML = ''; }, 3200);
+  }
+  function prank2027() {
+    layer.innerHTML = '<div class="ny-2027"><span class="tree">🎄</span><div class="y-txt">2027</div><span class="tree">🎄</span></div>';
+    clearAfter(2600);
+  }
+  const fns = [prankSnowman, prankShovel, prankSnowballs, prankFireworks, prank2027];
+  pBtn.onclick = () => {
+    let idx;
+    do { idx = Math.floor(Math.random() * fns.length); } while (idx === last);
+    last = idx;
+    fns[idx]();
+  };
+})();
+</script>
+<style id="ny-scene-style">
+#ny-scene-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; border-radius: 8px; padding: 5px 11px; cursor: pointer; font-weight: 700; font-size: 12px; transition: transform .15s; }
+#ny-scene-btn:hover { transform: scale(1.06); }
+#ny-overlay { position: fixed; inset: 0; z-index: 10005; opacity: 0; pointer-events: none; transition: opacity 5s ease-in-out; background: #030712; display: flex; align-items: center; justify-content: center; }
+#ny-overlay.active { opacity: 1; pointer-events: auto; }
+#ny-scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#ny-big-box { position: relative; z-index: 2; margin-left: auto; margin-right: 7%; background: rgba(6, 13, 28, 0.72); border: 2px solid rgba(56, 189, 248, 0.55); border-radius: 20px; padding: 28px 34px; text-align: center; color: #f8fafc; backdrop-filter: blur(8px); box-shadow: 0 0 40px rgba(14, 165, 233, 0.35); max-width: 440px; }
+#ny-big-box h2 { margin: 0 0 10px; font-size: 26px; color: #38bdf8; letter-spacing: 1px; }
+#ny-big-clock { font-size: 38px; font-weight: 900; background: linear-gradient(90deg, #38bdf8, #facc15, #4ade80); -webkit-background-clip: text; color: transparent; margin: 8px 0 16px; }
+#ny-close-scene { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; padding: 8px 18px; cursor: pointer; font-weight: 600; font-size: 13px; }
+#ny-close-scene:hover { background: rgba(239, 68, 68, 0.75); }
+</style>
+<div id="ny-overlay">
+  <canvas id="ny-scene-canvas"></canvas>
+  <div id="ny-big-box">
+    <h2>✨ ДО НОВОГО 2027 ГОДА ✨</h2>
+    <div id="ny-big-clock">00д 00ч 00м 00с</div>
+    <div style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">Server By Phant1mx • Праздничная ночь</div>
+    <button id="ny-close-scene">✕ Вернуться на портал</button>
+  </div>
+</div>
+<script>
+(function(){
+  const bar = document.getElementById('ny-bar');
+  const btn = document.createElement('button');
+  btn.id = 'ny-scene-btn';
+  btn.textContent = '🎄 Новый Год';
+  bar.insertBefore(btn, document.getElementById('ny-prank'));
+  const ov = document.getElementById('ny-overlay');
+  const cv = document.getElementById('ny-scene-canvas'), ctx = cv.getContext('2d');
+  const clk = document.getElementById('ny-big-clock');
+  let run = false, t = 0, sparks = [], snow = [];
+  function resize() {
+    cv.width = innerWidth; cv.height = innerHeight;
+    snow = Array.from({length: 120}, () => ({ x: Math.random()*cv.width, y: Math.random()*cv.height, r: Math.random()*2.8+1, s: Math.random()*1.1+0.5, d: Math.random()*3 }));
+  }
+  addEventListener('resize', resize); resize();
+  function updBig() {
+    const now = new Date(), ny = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+    const diff = Math.max(0, ny - now);
+    const d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24, m = Math.floor(diff / 60000) % 60, s = Math.floor(diff / 1000) % 60;
+    clk.textContent = `${d}д ${String(h).padStart(2,'0')}ч ${String(m).padStart(2,'0')}м ${String(s).padStart(2,'0')}с`;
+  }
+  setInterval(updBig, 1000); updBig();
+  function spawnFw() {
+    const cx = cv.width * (0.12 + Math.random() * 0.72), cy = cv.height * (0.1 + Math.random() * 0.34);
+    const cols = ['#38bdf8','#facc15','#fb7185','#4ade80','#c084fc','#fb923c'];
+    const col = cols[Math.floor(Math.random() * cols.length)];
+    for (let i = 0; i < 46; i++) {
+      const a = (Math.PI * 2 * i) / 46, sp = 1.6 + Math.random() * 4.2;
+      sparks.push({ x: cx, y: cy, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, a: 1, col });
+    }
+  }
+  function drawKid(x, y, col, phase) {
+    const jump = Math.abs(Math.sin(t * 4 + phase)) * 10;
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y - 26 - jump, 6, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x, y - 20 - jump); ctx.lineTo(x, y - 6 - jump);
+    ctx.moveTo(x, y - 16 - jump); ctx.lineTo(x - 8, y - 22 - jump + Math.sin(t*6+phase)*5);
+    ctx.moveTo(x, y - 16 - jump); ctx.lineTo(x + 8, y - 22 - jump - Math.sin(t*6+phase)*5);
+    ctx.moveTo(x, y - 6 - jump); ctx.lineTo(x - 6, y - jump);
+    ctx.moveTo(x, y - 6 - jump); ctx.lineTo(x + 6, y - jump);
+    ctx.stroke();
+  }
+  function render() {
+    if (!run) return;
+    t += 0.02;
+    const W = cv.width, H = cv.height, gY = H * 0.82;
+    const sky = ctx.createLinearGradient(0, 0, 0, gY);
+    sky.addColorStop(0, '#020617'); sky.addColorStop(1, '#0f172a');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(W * 0.84, H * 0.16, 32, 0, Math.PI*2); ctx.fill();
+    if (Math.random() < 0.045) spawnFw();
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.a -= 0.014;
+      if (p.a <= 0) { sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = p.a; ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(0, gY, W, H - gY);
+            if (!window._tb) {
+      window._tb = [
+        { p: 0.05, st: 'slide', col: '#ef4444', kid: '#38bdf8' },
+        { p: 0.55, st: 'slide', col: '#facc15', kid: '#fb7185' },
+        { p: 0.35, st: 'walk',  col: '#a855f7', kid: '#4ade80' }
+      ];
+      window._sb = [];
+    }
+    const pgX = W * 0.012, pgY = gY, kS = 1.3;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(pgX, pgY); ctx.lineTo(pgX, pgY - 65*kS); ctx.lineTo(pgX + 26*kS, pgY - 65*kS); ctx.lineTo(pgX + 82*kS, pgY); ctx.stroke();
+    ctx.strokeStyle = '#94a3b8';
+    ctx.beginPath(); ctx.moveTo(pgX + 95*kS, pgY); ctx.lineTo(pgX + 112*kS, pgY - 70*kS); ctx.lineTo(pgX + 129*kS, pgY);
+    ctx.moveTo(pgX + 112*kS, pgY - 70*kS); ctx.lineTo(pgX + 162*kS, pgY - 70*kS);
+    ctx.moveTo(pgX + 145*kS, pgY); ctx.lineTo(pgX + 162*kS, pgY - 70*kS); ctx.lineTo(pgX + 179*kS, pgY); ctx.stroke();
+    const swX = pgX + 137*kS + Math.sin(t * 2.5) * 18;
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(pgX + 137*kS, pgY - 70*kS); ctx.lineTo(swX, pgY - 22*kS); ctx.stroke();
+    drawKid(pgX + 42*kS, pgY, '#fb7185', 0);
+    drawKid(swX, pgY - 8, '#facc15', 3.1);
+
+    const hL = W * 0.45, hTX = W * 0.52, hTY = gY - H * 0.35, hEX = W * 0.90;
+    ctx.strokeStyle = '#92400e'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(hL, gY); ctx.lineTo(hTX, hTY); ctx.lineTo(hTX + 28, hTY); ctx.stroke();
+    for (let k = 1; k < 12; k++) { const f = k/12, sx = hL+(hTX-hL)*f, sy = gY+(hTY-gY)*f; ctx.beginPath(); ctx.moveTo(sx-6, sy); ctx.lineTo(sx+6, sy); ctx.stroke(); }
+    const hg = ctx.createLinearGradient(0, hTY, 0, gY); hg.addColorStop(0, '#f8fafc'); hg.addColorStop(1, '#cbd5e1');
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.moveTo(hTX, hTY); ctx.lineTo(hTX+34, hTY); ctx.quadraticCurveTo(W*0.67, gY-H*0.04, hEX, gY); ctx.lineTo(hTX, gY); ctx.closePath(); ctx.fill();
+
+    for (const b of window._tb) {
+      if (b.st === 'slide') {
+        b.p += 0.0017;
+        if (b.p >= 1.25) { b.p = 0.0; b.st = 'walk'; continue; }
+        let x, y, tilt = 0;
+        if (b.p <= 1.0) {
+          const u = b.p, inv = 1-u;
+          x = inv*inv*(hTX+24) + 2*inv*u*(W*0.67) + u*u*hEX;
+          y = inv*inv*hTY + 2*inv*u*(gY-H*0.04) + u*u*gY;
+          tilt = 0.22 * inv;
+        } else {
+          const extra = (b.p - 1.0) / 0.25;
+          x = hEX + extra * (W - hEX + 70);
+          y = gY;
+        }
+        ctx.fillStyle = b.col; ctx.beginPath(); ctx.ellipse(x, y-5, 16, 7, tilt, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = b.kid; ctx.beginPath(); ctx.arc(x-2, y-18, 5, 0, Math.PI*2); ctx.fill();
+      } else {
+        b.p += 0.0014;
+        if (b.p >= 1.0) { b.p = 0.0; b.st = 'slide'; continue; }
+        let x, y;
+        if (b.p < 0.72) {
+          const u = b.p / 0.72;
+          x = (W + 70) + (hL - (W + 70)) * u;
+          y = gY;
+        } else {
+          const u = (b.p - 0.72) / 0.28;
+          x = hL + (hTX - hL) * u;
+          y = gY + (hTY - gY) * u;
+        }
+        drawKid(x, y, b.kid, b.p * 14);
+        ctx.fillStyle = b.col; ctx.beginPath(); ctx.ellipse(x + 15, y + 3, 11, 5, 0.35, 0, Math.PI*2); ctx.fill();
+      }
+    }
+
+    const k1 = W * 0.34, k2 = W * 0.40;
+    drawKid(k1, gY, '#38bdf8', 0.4); drawKid(k2, gY, '#fb7185', 2.2);
+    if (Math.random() < 0.015 && window._sb.length < 2) { const fl = Math.random() < 0.5; window._sb.push({ sx: fl?k1:k2, tx: fl?k2:k1, p: 0 }); }
+    ctx.fillStyle = '#fff';
+    for (let i = window._sb.length - 1; i >= 0; i--) {
+      const q = window._sb[i]; q.p += 0.032; if (q.p >= 1) { window._sb.splice(i, 1); continue; }
+      ctx.beginPath(); ctx.arc(q.sx+(q.tx-q.sx)*q.p, (gY-18)-Math.sin(q.p*Math.PI)*34, 4, 0, Math.PI*2); ctx.fill();
+    }
+    const tx = W * 0.18, ty = gY;
+    ctx.fillStyle = '#78350f'; ctx.fillRect(tx - 24, ty - 48, 48, 48);
+    const gifts = [[-85,-26,38,26,'#ef4444','#facc15'],[-40,-22,30,22,'#3b82f6','#fff'],[36,-28,40,28,'#a855f7','#4ade80']];
+    for (const [gx,gy,gw,gh,gc,gr] of gifts) { ctx.fillStyle = gc; ctx.fillRect(tx+gx, ty+gy, gw, gh); ctx.fillStyle = gr; ctx.fillRect(tx+gx+gw*0.42, ty+gy, gw*0.16, gh); }
+    const tiers = [[0,-40,210,140,'#14532d'],[0,-135,180,130,'#166534'],[0,-225,150,120,'#15803d'],[0,-310,115,110,'#16a34a'],[0,-385,80,95,'#22c55e'],[0,-445,48,80,'#4ade80']];
+    for (const [ox,oy,rw,rh,col] of tiers) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(tx+ox, ty+oy-rh); ctx.lineTo(tx-rw, ty+oy); ctx.lineTo(tx+rw, ty+oy); ctx.closePath(); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(250,204,21,0.82)'; ctx.lineWidth = 3.5;
+    for (let g = 0; g < 5; g++) { const gy = ty-(85+g*75), gw = 165-g*28; ctx.beginPath(); ctx.moveTo(tx-gw, gy); ctx.quadraticCurveTo(tx, gy+28, tx+gw, gy-12); ctx.stroke(); }
+    const bCols = ['#38bdf8','#facc15','#fb7185','#4ade80','#c084fc','#fb923c'];
+    for (let i = 0; i < 45; i++) { const pr = i/45, by = ty-(55+pr*440), sp = (1-pr)*185, bx = tx+Math.sin(i*2.4)*sp; ctx.fillStyle = bCols[(i+Math.floor(t*2.5))%bCols.length]; ctx.beginPath(); ctx.arc(bx, by, 5.5, 0, Math.PI*2); ctx.fill(); }
+    ctx.save(); ctx.fillStyle = '#fde047'; ctx.shadowColor = '#facc15'; ctx.shadowBlur = 28; ctx.beginPath();
+    for (let i = 0; i < 10; i++) { const r = i%2===0?26:11, a = -Math.PI/2 + i*Math.PI/5; if (i===0) ctx.moveTo(tx+Math.cos(a)*r, ty-532+Math.sin(a)*r); else ctx.lineTo(tx+Math.cos(a)*r, ty-532+Math.sin(a)*r); }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+    // Снег
+    ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.beginPath();
+    for (const f of snow) {
+      ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      f.y += f.s; f.x += Math.sin(t + f.d) * 0.7;
+      if (f.y > H) { f.y = -4; f.x = Math.random() * W; }
+    }
+    ctx.fill();
+    requestAnimationFrame(render);
+  }
+  btn.onclick = () => {
+    run = true; sparks = []; spawnFw(); spawnFw();
+    ov.classList.add('active');
+    render();
+  };
+  document.getElementById('ny-close-scene').onclick = () => {
+    ov.classList.remove('active');
+    setTimeout(() => { run = false; }, 5100);
+  };
+})();
+</script>
+<style id="donate-modal-css">
+.d-ov { position:fixed;inset:0;z-index:15000;background:rgba(2,6,23,0.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s ease; }
+.d-ov.show { opacity:1;pointer-events:auto; }
+.d-box { width:92%;max-width:780px;padding:32px;background:#0f172a;border:2px solid #facc15;border-radius:18px;padding:24px;color:#f8fafc;box-shadow:0 20px 50px rgba(0,0,0,0.65);transform:translateY(18px) scale(0.96);transition:transform .35s ease; }
+.d-ov.show .d-box { transform:translateY(0) scale(1); }
+.d-tabs { display:flex;gap:10px;margin:14px 0 18px; }
+.d-tab { flex:1;padding:10px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-weight:700;cursor:pointer; }
+.d-tab.act { background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border-color:#38bdf8; }
+</style>
+<div id="donates-ov" class="d-ov">
+  <div class="d-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;color:#facc15;font-size:21px;">💎 ДОНАТЫ • SERVER BY PHANT1MX</h2>
+      <button id="close-donates-btn" style="background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;">✕</button>
+    </div>
+    <div class="d-tabs">
+      <button id="tab-perks" class="d-tab act">🎁 Плюшки</button>
+      <button id="tab-privs" class="d-tab">🛡️ Привилегии</button>
+    </div>
+    <div id="pane-perks" style="padding:18px;border-radius:12px;background:rgba(2,6,23,0.65);border:1px solid #334155;color:#cbd5e1;font-size:14px;line-height:1.5;">
+      Извините, тут пока что ничего нету. Можете предложить владельцу дискорд-сервера новую плюшку!
+    </div>
+    <div id="pane-privs" style="display:none;">
+      <button id="buy-mod-btn" style="width:100%;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,#7e22ce,#4f46e5);border:1px solid #c084fc;color:#fff;font-size:16px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+        <span>🛡️ Покупной Модератор</span>
+        <span style="background:#facc15;color:#0f172a;padding:4px 10px;border-radius:8px;font-size:14px;">100 ₽</span>
+      </button>
+    </div>
+  </div>
+</div>
+<div id="mod-instr-ov" class="d-ov" style="z-index:15010;">
+  <div class="d-box" style="max-width:860px;padding:32px;border-color:#38bdf8;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;color:#38bdf8;font-size:19px;">🛡️ Покупной Модератор — Цена: <span style="color:#facc15;">100 рублей</span></h3>
+      <button id="close-instr-btn" style="background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;">✕</button>
+    </div>
+    <div style="background:rgba(2,6,23,0.72);border:1px solid #334155;border-radius:12px;padding:16px;font-size:16px;line-height:1.7;padding:22px;color:#e2e8f0;">
+      <p style="margin:0 0 10px;font-weight:700;color:#38bdf8;">Здравствуйте, я рад что вы хотите купить привилегию! Вот инструкция как мне перевести деньги и чтобы я вам / модератор выдали донат:</p>
+      <p style="margin:0;">Открываете сайт <a href="https://donatov.net" target="_blank" rel="noopener noreferrer" style="color:#facc15;font-weight:700;text-decoration:underline;">donatov.net</a>, выбираете пополнение Steam, вводите логин <b>vania12k_steam</b>,<div style="margin:12px 0;padding:10px 14px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px solid #38bdf8;display:flex;align-items:center;justify-content:space-between;gap:10px;"><span>Логин Steam для пополнения: <b style="color:#facc15;font-size:15px;">vania12k_steam</b></span><button onclick="navigator.clipboard.writeText('vania12k_steam');this.textContent='✅ Скопировано!';" style="background:#0284c7;color:#fff;border:none;border-radius:7px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:12px;">📋 Скопировать</button></div> пишите сумму доната (<b>100 ₽</b>), и главное: не донатьте ровно 100 рублей, у вас потратит больше — перебирайте сумму где вы потратите ровную сумму доната, и мне всё равно что мне придёт меньше. Потом переходите в дискорде в раздел <b>«Покупки»</b>, оставляете заявку и прикрепляете фото чека своей покупки на <a href="https://donatov.net" target="_blank" rel="noopener noreferrer" style="color:#facc15;font-weight:700;text-decoration:underline;">donatov.net</a>, чтобы я убедился что отправили ВЫ. Если же мне не придут деньги, то напишите в поддержку <a href="https://donatov.net" target="_blank" rel="noopener noreferrer" style="color:#facc15;font-weight:700;text-decoration:underline;">donatov.net</a>, и если вам не помогут, в качестве утешения я вам выдам привилегию.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const dOv = document.getElementById('donates-ov'), iOv = document.getElementById('mod-instr-ov');
+  const tPerks = document.getElementById('tab-perks'), tPrivs = document.getElementById('tab-privs');
+  const pPerks = document.getElementById('pane-perks'), pPrivs = document.getElementById('pane-privs');
+  document.getElementById('open-donates-btn').onclick = () => dOv.classList.add('show');
+  document.getElementById('close-donates-btn').onclick = () => dOv.classList.remove('show');
+  dOv.onclick = (e) => { if (e.target === dOv) dOv.classList.remove('show'); };
+  tPerks.onclick = () => { tPerks.classList.add('act'); tPrivs.classList.remove('act'); pPerks.style.display='block'; pPrivs.style.display='none'; };
+  tPrivs.onclick = () => { tPrivs.classList.add('act'); tPerks.classList.remove('act'); pPrivs.style.display='block'; pPerks.style.display='none'; };
+  document.getElementById('buy-mod-btn').onclick = () => iOv.classList.add('show');
+  document.getElementById('close-instr-btn').onclick = () => iOv.classList.remove('show');
+  iOv.onclick = (e) => { if (e.target === iOv) iOv.classList.remove('show'); };
+})();
+</script>
+</body>
+</html>
