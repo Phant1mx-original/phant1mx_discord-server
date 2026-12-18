@@ -743,37 +743,14 @@
     <button onclick="openReceiptsModal()">🧾 Чеки покупок</button>
     <button onclick="changePNick()">✏️ Изменить никнейм</button>
     <button onclick="changePId()">🆔 Изменить ID</button>
-    <button onclick="openFriendsModal()">🤝 Добавить в друзья</button>
+    <button onclick="openFriendsModal()">🤝 Добавить в друзья</button><button onclick="copyFirstDiscordUser()">📋 Скопировать первый UserName Discord</button>
     <button class="danger" onclick="logoutPUser()">🚪 Выйти из аккаунта</button>
   </div>
 </div>
 <div class="p-modal-bg" id="pReceiptsModal" onclick="if(event.target===this)closePModal('pReceiptsModal')">
   <div class="p-modal"><button class="p-close" onclick="closePModal('pReceiptsModal')">✕</button><h3>🧾 Мои чеки покупок</h3><div id="pReceiptsList"></div><input class="p-inp" id="pReceiptInput" placeholder="Вставь номер чека или ссылку..."><button class="p-dc-go" onclick="addPReceipt()">➕ Сохранить чек</button></div>
 </div>
-<div class="p-modal-bg" id="pFriendModal" onclick="if(event.target===this)closePModal('pFriendModal')">
-  <div class="p-modal"><button class="p-close" onclick="closePModal('pFriendModal')">✕</button><h3>🤝 Добавить в друзья Владельца</h3><div class="p-receipt-item">Ник владельца: <b>phant1mx_original</b></div><button class="p-dc-go" onclick="navigator.clipboard.writeText('phant1mx_original');alert('Ник phant1mx_original скопирован!')">📋 Скопировать ник</button></div>
-</div>
-      </nav>
 
-      <div class="nav-actions">
-        <button type="button" class="btn btn-recommend" onclick="openGamesModal()">🎮 Рекомендуем установить</button>
-        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="btn btn-download">⬇️ Нету Discord? Скачай!</a>
-        <a href="https://discord.gg/vYhbw3hPed" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🚀 Вступить в Discord</a>
-      </div>
-    </div>
-  </header>
-<section id="ny-roles-promo" style="max-width:1100px;margin:24px auto;padding:24px 28px;border-radius:18px;background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(30,41,59,0.92));border:2px solid rgba(56,189,248,0.55);box-shadow:0 12px 32px rgba(0,0,0,0.45);color:#f8fafc;position:relative;z-index:10;">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
-    <h2 style="margin:0;font-size:21px;color:#38bdf8;">🎄 ЭКСКЛЮЗИВНЫЕ ЗИМНИЕ РОЛИ • РОЗЫГРЫШ 1 ЯНВАРЯ В 00:00 МСК</h2>
-    <span style="background:rgba(250,204,21,0.16);border:1px solid #facc15;color:#fde047;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;">⏳ Временные роли среди активных</span>
-  </div>
-  <p style="margin:0 0 18px;color:#cbd5e1;font-size:14px;">В новогоднюю ночь ровно <b>1 января в 00:00 по МСК</b> среди самых активных участников <b>Server By Phant1mx</b> будут разыграны 3 лимитированные праздничные привилегии:</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
-    <div style="padding:16px;border-radius:14px;background:rgba(2,6,23,0.7);border:1px solid #f43f5e;display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <span style="width:16px;height:16px;border-radius:50%;background:#f43f5e;box-shadow:0 0 12px #f43f5e;flex-shrink:0;"></span>
-        <div><div style="font-weight:800;font-size:16px;color:#fb7185;">❄️ Дед Мороз</div><div style="font-size:12px;color:#94a3b8;">1 уровень • Базовая зимняя роль</div></div>
-      </div>
       <div id="rt-ded" style="font-size:12px;font-weight:700;color:#fda4af;background:rgba(244,63,94,0.12);padding:6px 10px;border-radius:8px;">⏳ До 1 февраля: ...</div>
     </div>
     <div style="padding:16px;border-radius:14px;background:rgba(2,6,23,0.7);border:1px solid #be185d;display:flex;flex-direction:column;gap:10px;">
@@ -1840,21 +1817,71 @@ function logoutPUser(){ localStorage.removeItem('phant1mx_dc_user'); document.ge
   renderPAuth();
 })();
 </script>
+<div class="p-modal-bg" id="pFriendModal" onclick="if(event.target===this)closePModal('pFriendModal')">
+  <div class="p-modal">
+    <button class="p-close" onclick="closePModal('pFriendModal')">✕</button>
+    <h3>🤝 Друзья на сайте Server By Phant1mx</h3>
+    <div class="p-receipt-item">Твой ID на сайте: <b id="pMySiteId">#PH-00000</b> <button style="margin-left:8px;padding:4px 10px;border-radius:6px;border:none;background:#5865F2;color:#fff;cursor:pointer;font-weight:700" onclick="copyMySiteId()">Копировать</button></div>
+    <div style="display:flex;gap:6px;margin-bottom:10px">
+      <input class="p-inp" style="margin:0" id="pFriendIdInp" placeholder="ID друга (#PH-12345)">
+      <input class="p-inp" style="margin:0" id="pFriendNameInp" placeholder="Ник друга">
+    </div>
+    <button class="p-dc-go" style="margin-bottom:12px" onclick="addSiteFriend()">➕ Добавить друга по ID</button>
+    <div id="pFriendsList"></div>
+  </div>
+</div>
 <script id="phant1mx-friends-js">
 const P_DEF_AVA = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%235865F2'/><circle cx='32' cy='24' r='11' fill='%23fff'/><path d='M14 54c3-10 33-10 36 0' fill='%23fff'/></svg>";
-function getSiteId(u){ if(u.siteId) return u.siteId; const s = String(u.id || '10000').slice(-5); return '#PH-' + s.padStart(5,'0'); }
-const _origRender = renderPAuth;
+
+function getSiteId(u){
+  if(u.siteId) return u.siteId;
+  const s = String(u.id || '10000').slice(-5);
+  return '#PH-' + s.padStart(5,'0');
+}
+
+const _baseRenderPAuth = renderPAuth;
 renderPAuth = function(){
-  _origRender();
+  _baseRenderPAuth();
   const u = JSON.parse(localStorage.getItem('phant1mx_dc_user') || 'null');
   if(!u) return;
-  if(!u.avatarUrl || u.avatarUrl.includes('undefined') || u.avatarUrl.length < 15){ u.avatarUrl = P_DEF_AVA; }
+  if(!u.firstUsername && u.username) u.firstUsername = u.username;
+  if(!u.avatarUrl || u.avatarUrl.includes('undefined') || u.avatarUrl.length < 15) u.avatarUrl = P_DEF_AVA;
   u.siteId = getSiteId(u);
   localStorage.setItem('phant1mx_dc_user', JSON.stringify(u));
-  document.getElementById('pAvatarImg').src = u.avatarUrl;
-  document.getElementById('pDropId').textContent = u.siteId + ' (DC: ' + u.id + ')';
+  const img = document.getElementById('pAvatarImg');
+  if(img){ img.onerror = function(){ this.src = P_DEF_AVA; }; img.src = u.avatarUrl; }
+  const dropId = document.getElementById('pDropId');
+  if(dropId) dropId.textContent = u.siteId;
 };
-function copyMySiteId(){ const u = JSON.parse(localStorage.getItem('phant1mx_dc_user') || 'null'); if(!u) return; navigator.clipboard.writeText(getSiteId(u)); alert('Твой ID ' + getSiteId(u) + ' скопирован!'); }
+
+changePId = function(){
+  const u = JSON.parse(localStorage.getItem('phant1mx_dc_user') || 'null');
+  if(!u) return;
+  const cur = getSiteId(u);
+  const nid = prompt("Введи новый ID на сайте (например, #PH-77777):", cur);
+  if(nid && nid.trim()){
+    const clean = nid.trim();
+    u.siteId = clean.startsWith('#') ? clean : ('#' + clean);
+    localStorage.setItem('phant1mx_dc_user', JSON.stringify(u));
+    renderPAuth();
+  }
+};
+
+function copyFirstDiscordUser(){
+  const u = JSON.parse(localStorage.getItem('phant1mx_dc_user') || 'null');
+  if(!u) return;
+  const first = u.firstUsername || u.username || u.displayName;
+  navigator.clipboard.writeText(first);
+  alert('Первый UserName Discord скопирован: ' + first);
+}
+
+function copyMySiteId(){
+  const u = JSON.parse(localStorage.getItem('phant1mx_dc_user') || 'null');
+  if(!u) return;
+  navigator.clipboard.writeText(getSiteId(u));
+  alert('Твой ID на сайте скопирован: ' + getSiteId(u));
+}
+
 function openFriendsModal(){
   const u = JSON.parse(localStorage.getItem('phant1mx_dc_user') || 'null');
   if(u) document.getElementById('pMySiteId').textContent = getSiteId(u);
@@ -1862,6 +1889,7 @@ function openFriendsModal(){
   document.getElementById('pFriendsList').innerHTML = arr.map((f,i)=>'<div class="p-receipt-item" style="display:flex;justify-content:space-between;align-items:center"><span>🟢 <b>'+f.name+'</b> <span style="color:#818cf8">'+f.id+'</span></span>'+(i>0?'<button onclick="delSiteFriend('+i+')" style="background:#ef4444;border:none;color:#fff;border-radius:6px;padding:3px 8px;cursor:pointer">✕</button>':'<span style="font-size:11px;color:#34d399">Создатель</span>')+'</div>').join('');
   openPModal('pFriendModal');
 }
+
 function addSiteFriend(){
   const id = document.getElementById('pFriendIdInp').value.trim();
   const name = document.getElementById('pFriendNameInp').value.trim() || 'Игрок';
@@ -1869,13 +1897,18 @@ function addSiteFriend(){
   const arr = JSON.parse(localStorage.getItem('phant1mx_friends') || '[{"id":"#PH-00001","name":"Phant1mx (Владелец)"}]');
   arr.push({ id: id.startsWith('#') ? id : ('#' + id), name: name });
   localStorage.setItem('phant1mx_friends', JSON.stringify(arr));
-  document.getElementById('pFriendIdInp').value = ''; document.getElementById('pFriendNameInp').value = '';
+  document.getElementById('pFriendIdInp').value = '';
+  document.getElementById('pFriendNameInp').value = '';
   openFriendsModal();
 }
+
 function delSiteFriend(i){
   const arr = JSON.parse(localStorage.getItem('phant1mx_friends') || '[]');
-  arr.splice(i,1); localStorage.setItem('phant1mx_friends', JSON.stringify(arr)); openFriendsModal();
+  arr.splice(i,1);
+  localStorage.setItem('phant1mx_friends', JSON.stringify(arr));
+  openFriendsModal();
 }
+
 renderPAuth();
 </script>
 </body>
