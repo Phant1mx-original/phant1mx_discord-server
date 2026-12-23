@@ -766,7 +766,7 @@
     <button onclick="openReceiptsModal()">🧾 Чеки покупок</button>
     <button onclick="changePNick()">✏️ Изменить никнейм</button>
     <button onclick="changePId()">🆔 Изменить ID</button>
-    <button onclick="openFriendsModal()">🤝 Добавить в друзья</button>
+    <button onclick="openFriendsModal();setTimeout(()=>document.getElementById('newFriendInput').focus(),50)" style="width:100%;text-align:left;background:transparent;border:none;color:#dbdee1;padding:10px 12px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;" onmouseover="this.style.background='#35373c'" onmouseout="this.style.background='transparent'">🤝 Добавить в друзья</button>
     <button onclick="openFriendsModal()" style="width:100%;text-align:left;background:transparent;border:none;color:#dbdee1;padding:10px 12px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;" onmouseover="this.style.background='#35373c'" onmouseout="this.style.background='transparent'">👥 Друзья</button>
     <button class="danger" onclick="logoutPUser()">🚪 Выйти из аккаунта</button>
   </div>
@@ -1963,8 +1963,9 @@ function switchTpVer(v){
   </div>
 </div>
 <script>
-let phFriends = JSON.parse(localStorage.getItem('ph_friends') || '[{"id":"f1","name":"Мирон (ЛД)","type":"friend","status":"В сети"},{"id":"f2","name":"Саня нагибатор 12000","type":"friend","status":"В сети"},{"id":"f3","name":"Grafa_Net (Ариф)","type":"friend","status":"Играет в GD"}]');
-let phChats = JSON.parse(localStorage.getItem('ph_chats') || '{"f1":[{"from":"Мирон (ЛД)","text":"Го в CSS v34 через Radmin!"}]}');
+if(!localStorage.getItem('ph_friends_clean_v2')){ localStorage.removeItem('ph_friends'); localStorage.removeItem('ph_chats'); localStorage.setItem('ph_friends_clean_v2','1'); }
+let phFriends = JSON.parse(localStorage.getItem('ph_friends') || '[]');
+let phChats = JSON.parse(localStorage.getItem('ph_chats') || '{}');
 let activeChatId = null;
 
 function savePhSocial(){
@@ -1977,7 +1978,7 @@ function openFriendsModal(){
 }
 function renderFriendsList(){
   const box = document.getElementById('friendsListBox');
-  box.innerHTML = phFriends.map(f => `
+  if(!phFriends.length){ box.innerHTML = "<div style=\"color:#949ba4;font-size:13px;text-align:center;padding:24px 10px;\">Список друзей пуст.<br>Добавь друга по нику или #PH-ID сверху!</div>"; return; } box.innerHTML = phFriends.map(f => `
     <div onclick="selectPhChat('${f.id}')" style="padding:9px 10px;border-radius:8px;cursor:pointer;background:${activeChatId===f.id?'#3f4147':'transparent'};display:flex;justify-content:space-between;align-items:center;">
       <div>
         <div style="font-weight:600;font-size:13px;color:#f2f3f5;">${f.type==='group'?'💬 ':'🟢 '}${f.name}</div>
