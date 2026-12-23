@@ -1938,111 +1938,152 @@ function switchTpVer(v){
     <div style="width:270px;background:#2b2d31;border-right:1px solid #383a40;display:flex;flex-direction:column;">
       <div style="padding:14px 16px;border-bottom:1px solid #383a40;display:flex;justify-content:space-between;align-items:center;">
         <span style="font-weight:700;font-size:15px;">👥 Друзья и группы</span>
-        <button onclick="createGroupChat()" title="Создать группу" style="background:#5865f2;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer;">+ Группа</button>
+        <button onclick="createGroupChat()" style="background:#5865f2;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer;">+ Группа</button>
       </div>
       <div style="padding:10px;border-bottom:1px solid #383a40;display:flex;gap:6px;">
-        <input id="newFriendInput" placeholder="Ник / #PH-ID..." style="flex:1;background:#1e1f22;border:1px solid #3f4147;color:#fff;padding:6px 9px;border-radius:6px;font-size:13px;">
-        <button onclick="addFriendSite()" style="background:#248046;color:#fff;border:none;border-radius:6px;padding:0 10px;font-weight:700;cursor:pointer;">+</button>
+        <input id="newFriendInput" onkeydown="if(event.key==='Enter')sendFriendReq()" placeholder="Ник друга из Discord..." style="flex:1;background:#1e1f22;border:1px solid #3f4147;color:#fff;padding:6px 9px;border-radius:6px;font-size:13px;">
+        <button onclick="sendFriendReq()" style="background:#248046;color:#fff;border:none;border-radius:6px;padding:0 10px;font-weight:700;cursor:pointer;">+</button>
       </div>
+      <div id="incomingReqsBox" style="padding:0 8px;"></div>
       <div id="friendsListBox" style="flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:4px;"></div>
     </div>
-    <div style="flex:1;display:flex;flex-direction:column;background:#313338;">
+    <div style="flex:1;display:flex;flex-direction:column;background:#313338;position:relative;">
       <div style="padding:14px 18px;background:#2b2d31;border-bottom:1px solid #383a40;display:flex;justify-content:space-between;align-items:center;">
         <div id="activeChatTitle" style="font-weight:700;font-size:15px;">Выбери друга или группу слева</div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <button id="delFriendBtn" onclick="deleteActiveFriend()" style="display:none;background:#da373c;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;">Удалить</button>
-          <button onclick="document.getElementById('friendsModal').style.display='none'" style="background:#1e1f22;color:#b5bac1;border:none;border-radius:6px;width:28px;height:28px;cursor:pointer;">✕</button>
+        <div style="display:flex;gap:8px;align-items:center;position:relative;">
+          <button id="chatDotsBtn" onclick="toggleChatDotsMenu()" style="display:none;background:#1e1f22;color:#dbdee1;border:1px solid #383a40;border-radius:6px;width:30px;height:30px;font-size:18px;line-height:1;cursor:pointer;">⋮</button>
+          <div id="chatDotsMenu" style="display:none;position:absolute;right:36px;top:36px;background:#111214;border:1px solid #383a40;border-radius:10px;padding:6px;min-width:205px;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,0.6);">
+            <button id="renameFriendBtn" onclick="renameActiveFriend()" style="width:100%;text-align:left;background:transparent;border:none;color:#dbdee1;padding:8px 10px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;">✏️ Изменить никнейм</button>
+            <button id="delFriendBtn" onclick="deleteActiveFriend()" style="width:100%;text-align:left;background:transparent;border:none;color:#f23f43;padding:8px 10px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;">🗑️ Удалить друга</button>
+          </div>
+          <button onclick="document.getElementById('friendsModal').style.display='none'" style="background:#1e1f22;color:#b5bac1;border:none;border-radius:6px;width:30px;height:30px;cursor:pointer;">✕</button>
         </div>
       </div>
       <div id="chatMessagesBox" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:14px;"></div>
       <div style="padding:12px;background:#2b2d31;border-top:1px solid #383a40;display:flex;gap:8px;">
-        <input id="chatMsgInput" onkeydown="if(event.key==='Enter')sendFriendMsg()" placeholder="Написать сообщение..." style="flex:1;background:#383a40;border:none;color:#f2f3f5;padding:10px 14px;border-radius:8px;font-size:14px;">
+        <input id="chatMsgInput" onkeydown="if(event.key==='Enter')sendFriendMsg()" placeholder="Написать сообщение (без звука)..." style="flex:1;background:#383a40;border:none;color:#f2f3f5;padding:10px 14px;border-radius:8px;font-size:14px;">
         <button onclick="sendFriendMsg()" style="background:#5865f2;color:#fff;border:none;border-radius:8px;padding:0 18px;font-weight:600;cursor:pointer;">Отправить</button>
       </div>
     </div>
   </div>
 </div>
 <script>
-if(!localStorage.getItem('ph_friends_clean_v2')){ localStorage.removeItem('ph_friends'); localStorage.removeItem('ph_chats'); localStorage.setItem('ph_friends_clean_v2','1'); }
-let phFriends = JSON.parse(localStorage.getItem('ph_friends') || '[]');
-let phChats = JSON.parse(localStorage.getItem('ph_chats') || '{}');
+const PH_CLOUD = 'https://kvdb.io';
+let phNicknames = JSON.parse(localStorage.getItem('ph_nicknames') || '{}');
+let phLocalGroups = JSON.parse(localStorage.getItem('ph_groups') || '[]');
+let cloudState = { users: {}, chats: {} };
 let activeChatId = null;
 
-function savePhSocial(){
-  localStorage.setItem('ph_friends', JSON.stringify(phFriends));
-  localStorage.setItem('ph_chats', JSON.stringify(phChats));
+function getMyDcName(){
+  const raw = localStorage.getItem('discord_user') || localStorage.getItem('user') || '';
+  try { const u = JSON.parse(raw); if(u && (u.username || u.global_name)) return (u.username || u.global_name).trim(); } catch(e){}
+  const hdr = document.querySelector('header, nav');
+  const m = hdr && hdr.innerText.match(/Phant1mx|[A-Za-z0-9_.]{3,24}/);
+  return m ? m[0] : 'Phant1mx';
 }
-function openFriendsModal(){
-  document.getElementById('friendsModal').style.display='flex';
-  renderFriendsList();
+function dispName(u){ return phNicknames[u] ? `${phNicknames[u]} (${u})` : u; }
+function pairKey(a, b){ return [a.toLowerCase(), b.toLowerCase()].sort().join('__'); }
+function ensureMe(){ const m = getMyDcName(); if(!cloudState.users[m]) cloudState.users[m] = { friends: [], reqs: [] }; return m; }
+function openFriendsModal(){ document.getElementById('friendsModal').style.display='flex'; pullCloud(); }
+function toggleChatDotsMenu(){ const m = document.getElementById('chatDotsMenu'); m.style.display = m.style.display==='block'?'none':'block'; }
+
+async function pullCloud(){
+  try {
+    const r = await fetch(PH_CLOUD + '?t=' + Date.now());
+    if(r.ok){ const d = await r.json(); if(d && d.users) cloudState = d; }
+  } catch(e){}
+  renderIncomingReqs(); renderFriendsList(); if(activeChatId) renderPhMessages();
+}
+async function pushCloud(){ try { await fetch(PH_CLOUD, { method:'POST', body: JSON.stringify(cloudState) }); } catch(e){} }
+
+async function sendFriendReq(){
+  const inp = document.getElementById('newFriendInput');
+  const t = inp.value.trim().replace(/^@/, '');
+  if(!t) return;
+  const me = ensureMe();
+  if(t.toLowerCase() === me.toLowerCase()){ inp.value=''; return; }
+  if(!cloudState.users[t]) cloudState.users[t] = { friends: [], reqs: [] };
+  if(!cloudState.users[t].reqs.includes(me) && !cloudState.users[t].friends.includes(me)) cloudState.users[t].reqs.push(me);
+  inp.value = ''; await pushCloud();
+  alert('Заявка в друзья отправлена: ' + t);
+}
+async function acceptReq(u){
+  const me = ensureMe();
+  cloudState.users[me].reqs = cloudState.users[me].reqs.filter(x => x !== u);
+  if(!cloudState.users[me].friends.includes(u)) cloudState.users[me].friends.push(u);
+  if(!cloudState.users[u]) cloudState.users[u] = { friends: [], reqs: [] };
+  if(!cloudState.users[u].friends.includes(me)) cloudState.users[u].friends.push(me);
+  await pushCloud(); renderIncomingReqs(); renderFriendsList();
+}
+async function declineReq(u){
+  const me = ensureMe();
+  cloudState.users[me].reqs = cloudState.users[me].reqs.filter(x => x !== u);
+  await pushCloud(); renderIncomingReqs();
+}
+function renderIncomingReqs(){
+  const box = document.getElementById('incomingReqsBox');
+  const reqs = (cloudState.users[getMyDcName()] && cloudState.users[getMyDcName()].reqs) || [];
+  if(!reqs.length){ box.innerHTML = ''; return; }
+  box.innerHTML = `<div style="font-size:11px;font-weight:700;color:#f0b232;margin:8px 4px 4px;">📩 ЗАЯВКИ (${reqs.length})</div>` +
+    reqs.map(u => `<div style="background:#1e1f22;border:1px solid #383a40;border-radius:8px;padding:7px 9px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;font-size:13px;"><span>${u}</span><span style="display:flex;gap:4px;"><button onclick="acceptReq('${u}')" style="background:#248046;color:#fff;border:none;border-radius:5px;padding:2px 7px;cursor:pointer;">✓</button><button onclick="declineReq('${u}')" style="background:#da373c;color:#fff;border:none;border-radius:5px;padding:2px 7px;cursor:pointer;">✕</button></span></div>`).join('');
 }
 function renderFriendsList(){
   const box = document.getElementById('friendsListBox');
-  if(!phFriends.length){ box.innerHTML = "<div style=\"color:#949ba4;font-size:13px;text-align:center;padding:24px 10px;\">Список друзей пуст.<br>Добавь друга по нику или #PH-ID сверху!</div>"; return; } box.innerHTML = phFriends.map(f => `
-    <div onclick="selectPhChat('${f.id}')" style="padding:9px 10px;border-radius:8px;cursor:pointer;background:${activeChatId===f.id?'#3f4147':'transparent'};display:flex;justify-content:space-between;align-items:center;">
-      <div>
-        <div style="font-weight:600;font-size:13px;color:#f2f3f5;">${f.type==='group'?'💬 ':'🟢 '}${f.name}</div>
-        <div style="font-size:11px;color:#949ba4;">${f.status}</div>
-      </div>
-    </div>`).join('');
+  const frs = (cloudState.users[getMyDcName()] && cloudState.users[getMyDcName()].friends) || [];
+  if(!frs.length && !phLocalGroups.length){
+    box.innerHTML = '<div style="color:#949ba4;font-size:13px;text-align:center;padding:24px 10px;">Список друзей пуст.<br>Введи ник друга из Discord сверху!</div>';
+    return;
+  }
+  box.innerHTML = frs.map(u => `<div onclick="selectPhChat('u:${u}')" style="padding:9px 10px;border-radius:8px;cursor:pointer;background:${activeChatId==='u:'+u?'#3f4147':'transparent'};"><div style="font-weight:600;font-size:13px;color:#f2f3f5;">🟢 ${dispName(u)}</div><div style="font-size:11px;color:#949ba4;">@${u}</div></div>`).join('') +
+    phLocalGroups.map(g => `<div onclick="selectPhChat('g:${g.id}')" style="padding:9px 10px;border-radius:8px;cursor:pointer;background:${activeChatId==='g:'+g.id?'#3f4147':'transparent'};"><div style="font-weight:600;font-size:13px;color:#f2f3f5;">💬 ${g.name}</div><div style="font-size:11px;color:#949ba4;">Группа</div></div>`).join('');
 }
-function selectPhChat(id){
-  activeChatId = id;
-  const item = phFriends.find(x => x.id === id);
-  if(!item) return;
-  document.getElementById('activeChatTitle').textContent = (item.type==='group'?'💬 Группа: ':'🟢 ') + item.name;
-  document.getElementById('delFriendBtn').style.display = 'inline-block';
-  document.getElementById('delFriendBtn').textContent = item.type==='group' ? 'Выйти из группы' : 'Удалить друга';
-  renderFriendsList();
-  renderPhMessages();
+function selectPhChat(cid){
+  activeChatId = cid; document.getElementById('chatDotsMenu').style.display = 'none'; document.getElementById('chatDotsBtn').style.display = 'inline-block';
+  if(cid.startsWith('u:')){
+    const u = cid.slice(2); document.getElementById('activeChatTitle').textContent = '🟢 ' + dispName(u);
+    document.getElementById('renameFriendBtn').style.display = 'block'; document.getElementById('delFriendBtn').textContent = '🗑️ Удалить друга';
+  } else {
+    const g = phLocalGroups.find(x => 'g:'+x.id === cid); document.getElementById('activeChatTitle').textContent = '💬 ' + (g ? g.name : 'Группа');
+    document.getElementById('renameFriendBtn').style.display = 'none'; document.getElementById('delFriendBtn').textContent = '🚪 Выйти из группы';
+  }
+  renderFriendsList(); renderPhMessages();
 }
+function getChatKey(cid){ return cid.startsWith('u:') ? pairKey(getMyDcName(), cid.slice(2)) : cid; }
 function renderPhMessages(){
-  const box = document.getElementById('chatMessagesBox');
-  const msgs = phChats[activeChatId] || [];
-  if(!msgs.length){ box.innerHTML = '<div style="color:#949ba4;text-align:center;margin-top:40px;">Начни переписку прямо сейчас!</div>'; return; }
-  box.innerHTML = msgs.map(m => `<div style="background:#2b2d31;padding:8px 12px;border-radius:8px;max-width:80%;align-self:${m.from==='Вы'?'flex-end':'flex-start'};"><div style="font-size:11px;color:#949ba4;margin-bottom:2px;">${m.from}</div><div>${m.text}</div></div>`).join('');
+  if(!activeChatId) return;
+  const box = document.getElementById('chatMessagesBox'), me = getMyDcName(), msgs = cloudState.chats[getChatKey(activeChatId)] || [];
+  if(!msgs.length){ box.innerHTML = '<div style="color:#949ba4;text-align:center;margin-top:40px;">Напиши сообщение — придёт тихо без звука!</div>'; return; }
+  box.innerHTML = msgs.map(m => { const isMe = m.from.toLowerCase()===me.toLowerCase(); return `<div style="background:#2b2d31;padding:8px 12px;border-radius:8px;max-width:80%;align-self:${isMe?'flex-end':'flex-start'};"><div style="font-size:11px;color:#949ba4;margin-bottom:2px;">${isMe?'Вы':dispName(m.from)}</div><div>${m.text}</div></div>`; }).join('');
   box.scrollTop = box.scrollHeight;
 }
-function sendFriendMsg(){
+async function sendFriendMsg(){
   if(!activeChatId) return;
-  const inp = document.getElementById('chatMsgInput');
-  const txt = inp.value.trim();
-  if(!txt) return;
-  if(!phChats[activeChatId]) phChats[activeChatId] = [];
-  phChats[activeChatId].push({from:'Вы', text:txt});
-  inp.value = '';
-  savePhSocial();
-  renderPhMessages();
+  const inp = document.getElementById('chatMsgInput'), txt = inp.value.trim(); if(!txt) return;
+  const me = ensureMe(), k = getChatKey(activeChatId);
+  if(!cloudState.chats[k]) cloudState.chats[k] = [];
+  cloudState.chats[k].push({ from: me, text: txt, ts: Date.now() });
+  inp.value = ''; renderPhMessages(); await pushCloud();
 }
-function addFriendSite(){
-  const inp = document.getElementById('newFriendInput');
-  const name = inp.value.trim();
-  if(!name) return;
-  const id = 'f_' + Date.now();
-  phFriends.push({id, name, type:'friend', status:'Друг на сайте'});
-  inp.value = '';
-  savePhSocial();
-  selectPhChat(id);
+function renameActiveFriend(){
+  document.getElementById('chatDotsMenu').style.display = 'none';
+  if(!activeChatId || !activeChatId.startsWith('u:')) return;
+  const u = activeChatId.slice(2), nn = prompt('Никнейм для ' + u + ' (пусто = из Discord):', phNicknames[u] || '');
+  if(nn === null) return;
+  if(nn.trim()) phNicknames[u] = nn.trim(); else delete phNicknames[u];
+  localStorage.setItem('ph_nicknames', JSON.stringify(phNicknames)); selectPhChat(activeChatId);
+}
+async function deleteActiveFriend(){
+  document.getElementById('chatDotsMenu').style.display = 'none'; if(!activeChatId) return;
+  const me = ensureMe();
+  if(activeChatId.startsWith('u:')){ const u = activeChatId.slice(2); cloudState.users[me].friends = cloudState.users[me].friends.filter(x => x !== u); await pushCloud(); }
+  else { phLocalGroups = phLocalGroups.filter(x => 'g:'+x.id !== activeChatId); localStorage.setItem('ph_groups', JSON.stringify(phLocalGroups)); }
+  activeChatId = null; document.getElementById('activeChatTitle').textContent = 'Выбери друга или группу слева'; document.getElementById('chatDotsBtn').style.display = 'none'; document.getElementById('chatMessagesBox').innerHTML = ''; renderFriendsList();
 }
 function createGroupChat(){
-  const gName = prompt('Название новой группы с друзьями:');
-  if(!gName || !gName.trim()) return;
-  const id = 'g_' + Date.now();
-  phFriends.push({id, name:gName.trim(), type:'group', status:'Групповой чат'});
-  savePhSocial();
-  selectPhChat(id);
+  const gName = prompt('Название группы:'); if(!gName || !gName.trim()) return;
+  const g = { id: 'grp_' + Date.now(), name: gName.trim() }; phLocalGroups.push(g); localStorage.setItem('ph_groups', JSON.stringify(phLocalGroups)); selectPhChat('g:' + g.id);
 }
-function deleteActiveFriend(){
-  if(!activeChatId) return;
-  phFriends = phFriends.filter(x => x.id !== activeChatId);
-  delete phChats[activeChatId];
-  activeChatId = null;
-  document.getElementById('activeChatTitle').textContent = 'Выбери друга или группу слева';
-  document.getElementById('delFriendBtn').style.display = 'none';
-  document.getElementById('chatMessagesBox').innerHTML = '';
-  savePhSocial();
-  renderFriendsList();
-}
+setInterval(() => { if(document.getElementById('friendsModal').style.display === 'flex') pullCloud(); }, 3000);
 </script>
 </body>
 </html>
